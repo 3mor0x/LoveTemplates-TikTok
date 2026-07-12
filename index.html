@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartLink | حكايتنا سوا ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="lock-screen" class="glass-card">
+        <div class="heart-icon">❤️</div>
+        <h2>بداية حكايتنا 😍</h2>
+        <p class="subtitle">ممنوع دخول أي حد.. ادخلي الباسورد بتاعنا حالا</p>
+        <div class="input-group">
+            <input type="password" id="password-input" placeholder="اكتبي الباسورد هنا (22)">
+            <p class="error-msg" id="error-text">الباسورد غلط يا روحي! ركزي تاني 🥺</p>
+        </div>
+        <button class="btn-submit" onclick="checkPassword()">دوسي هنا لفتح قلبي ⬅️</button>
+    </div>
+
+    <div id="main-content">
+        
+        <div class="card glass-card">
+            <div class="badge">عمرنا سوا</div>
+            <h2 class="section-title">بقالي كام يوم بحبك؟ ❤️</h2>
+            <div class="countdown-container">
+                <div class="time-box">
+                    <span class="time-num" id="years">0</span>
+                    <span class="time-label">سنين</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-num" id="days">0</span>
+                    <span class="time-label">أيام</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-num" id="hours">0</span>
+                    <span class="time-label">ساعات</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-num" id="seconds">0</span>
+                    <span class="time-label">ثواني</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card glass-card music-player">
+            <div class="track-info">
+                <div class="disc" id="music-disc"></div>
+                <div class="track-text">
+                    <p class="track-title">تملي معاك 🎵</p>
+                    <p class="track-artist">الهضبة عمرو دياب</p>
+                </div>
+            </div>
+            <button class="play-btn" id="play-button" onclick="toggleMusic()">▶</button>
+            <audio id="bg-music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop></audio>
+        </div>
+
+        <div class="card glass-card">
+            <div class="badge">ذكرياتنا</div>
+            <div class="img-container">
+                <img src="https://images.pexels.com/photos/1024968/pexels-photo-1024968.jpeg?auto=compress&cs=tinysrgb&w=600" alt="ذكرياتنا" class="story-img">
+            </div>
+            <p class="love-message">
+                "تغيب الشمس والناس تنام.. يغيب القمر ويزيد الظلام.. لكن تغيب أنتِ؟ هذا حرام! أنتِ أجمل صدفة في حياتي كلها وبحبك انهارده وبكره ولآخر العمر ❤️"
+            </p>
+        </div>
+
+        <div class="card glass-card">
+            <div class="badge">وعود أبدية</div>
+            <h3 style="margin-bottom: 15px; color: var(--accent-pink);">عهود هفضل فاكرها 💍</h3>
+            <ul class="promises-list">
+                <li>عمرنا ما هنزعل من بعض وننام متخاصمين. ✨</li>
+                <li>هفضل دايماً ضهرك وسندك في كل وقت. 💖</li>
+                <li>ضحكتك هي أهم حاجة عندي في الدنيا دي. 🥰</li>
+            </ul>
+        </div>
+
+        <p class="footer-text">صُنع بكل حب عشانك أنتِ وبس 🤍</p>
+
+    </div>
+
+    <script href="script.js" src="script.js"></script>
+</body>
+</html>

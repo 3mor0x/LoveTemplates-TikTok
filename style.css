@@ -1,0 +1,314 @@
+:root {
+    --primary-bg: #09070f;
+    --card-bg: rgba(20, 16, 32, 0.7);
+    --accent-pink: #ff477e;
+    --accent-purple: #ae445a;
+    --text-color: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--primary-bg), #171226);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* تأثير الكروت الزجاجية (Glassmorphism) */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 71, 126, 0.15);
+    box-shadow: 0 10px 35px 0 rgba(0, 0, 0, 0.5);
+    border-radius: 24px;
+}
+
+/* شاشة القفل بباسورد */
+#lock-screen {
+    padding: 40px 25px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    z-index: 10;
+    transition: all 0.5s ease;
+}
+
+.heart-icon {
+    font-size: 60px;
+    color: var(--accent-pink);
+    margin-bottom: 20px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+p.subtitle {
+    font-size: 14px;
+    color: #ccbccc;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+input[type="password"] {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+    transition: 0.3s;
+    margin-bottom: 15px;
+}
+
+input[type="password"]:focus {
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 15px rgba(255, 71, 126, 0.3);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(90deg, var(--accent-pink), #ff758c);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 71, 126, 0.4);
+    transition: 0.3s;
+}
+
+.btn-submit:active {
+    transform: scale(0.97);
+}
+
+.error-msg {
+    color: #ff4d4d;
+    font-size: 13px;
+    margin-bottom: 15px;
+    display: none;
+}
+
+/* المحتوى الرئيسي للموقع */
+#main-content {
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    flex-direction: column;
+    gap: 25px;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    padding-bottom: 40px;
+}
+
+.card {
+    padding: 25px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* بادج أو شريط مميز أعلى الكروت */
+.badge {
+    position: absolute;
+    top: 0;
+    right: 20px;
+    background: var(--accent-pink);
+    color: white;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 0 0 10px 10px;
+    font-weight: bold;
+}
+
+.section-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #f1f1f1;
+}
+
+/* العداد التصاعدي المطور */
+.countdown-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.time-box {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 15px 5px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 71, 126, 0.12);
+}
+
+.time-num {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--accent-pink);
+    text-shadow: 0 0 10px rgba(255, 71, 126, 0.3);
+}
+
+.time-label {
+    font-size: 12px;
+    color: #b3b3b3;
+    margin-top: 6px;
+}
+
+/* مشغل الموسيقى المتطور */
+.music-player {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+}
+
+.track-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.track-text {
+    text-align: right;
+}
+
+.track-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.track-artist {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 2px;
+}
+
+.disc {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #222 30%, #000 70%);
+    border: 3px solid var(--accent-pink);
+    box-shadow: 0 0 10px rgba(255, 71, 126, 0.4);
+    animation: spin 4s linear infinite;
+    animation-play-state: paused;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.play-btn {
+    background: var(--accent-pink);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(255, 71, 126, 0.3);
+    transition: 0.2s;
+}
+
+/* قسم الصور والكلام */
+.img-container {
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.story-img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.story-img:hover {
+    transform: scale(1.03);
+}
+
+.love-message {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #e5e5e5;
+    padding: 0 5px;
+}
+
+/* لستة الوعود */
+.promises-list {
+    list-style: none;
+    text-align: right;
+    padding: 5px 10px;
+}
+
+.promises-list li {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #e0e0e0;
+    position: relative;
+    padding-right: 20px;
+    line-height: 1.5;
+}
+
+.promises-list li::before {
+    content: "🌸";
+    position: absolute;
+    right: 0;
+    top: 1px;
+    font-size: 12px;
+}
+
+.footer-text {
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    margin-top: 10px;
+}
+
+/* تأثير القلوب المتساقطة المطور */
+.heart-fall {
+    position: fixed;
+    top: -10vh;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
